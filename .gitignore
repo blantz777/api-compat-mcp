@@ -14,3 +14,4 @@ gradle-app.setting
 # understand-anything knowledge graph: not in git since 2026-11-15; CI refreshes it in place
 # (cluster-build/ops/ci/ua-update.sh)
 .ua/
+.DS_Store

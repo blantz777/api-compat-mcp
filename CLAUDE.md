@@ -14,6 +14,9 @@ code.
 ./gradlew bootJar    # build/libs/api-compat-mcp-0.1.0.jar, with LICENSE and NOTICE inside
 ```
 
+CI: a push to master runs `ci/check.sh` on the runner (`.forgejo/workflows/check.yml`): the check, the
+jar, and the jar answering an MCP `initialize` with the licence inside. Run it before a push too.
+
 A build of its own since 2026-12-23 (made by `cluster-build/ops/standalone/standalone.py`): no
 `build-logic`, `mcpserver` and `mcp-api` as releases from Maven Central, Apache-2.0. Keep it that
 way: nothing from outside this repo, and it is not an included build of cluster-build. `javaRelease`

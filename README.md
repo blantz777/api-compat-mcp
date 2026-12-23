@@ -142,6 +142,8 @@ What it cannot see:
 ./gradlew bootJar    # build/libs/api-compat-mcp-0.1.0.jar
 ```
 
+`ci/check.sh` is what CI runs for every push: the check, the jar, and the jar answering on its own.
+
 A clone builds on its own with JDK 27 or later: everything comes from Maven Central and the
 Gradle plugin portal, including [`mcpserver`](https://github.com/blantz777/mcpserver) and
 [`mcp-api`](https://github.com/blantz777/mcp-api) (`net.blantz`), which it is built on.
