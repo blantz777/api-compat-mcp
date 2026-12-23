@@ -1,6 +1,2 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-pluginManagement {
-    includeBuild '../build-logic'    // net.blantz.app-conventions
-    repositories { gradlePluginPortal() }
-}
+// SPDX-License-Identifier: Apache-2.0
 rootProject.name = 'api-compat-mcp'

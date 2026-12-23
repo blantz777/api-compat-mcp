@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <!--
   Routes ALL logging to stderr so stdout remains clean for JSON-RPC communication.
   The StdioMcpTransport reads JSON-RPC messages from stdout; any non-JSON output

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # api-compat-mcp
 
 An [MCP](https://modelcontextprotocol.io) server that compares a Java library's public API with
@@ -26,7 +26,9 @@ Status: 0.1.0, new. The rules are those of the `api-compat` skill
 
 ## Run it
 
-It needs Java 27, `git`, and whatever the libraries' own builds need (Gradle or Maven).
+It needs **Java 27 or later**, `git`, and whatever the libraries' own builds need (Gradle or
+Maven). (Its own code needs only Java 24, the first release with the class-file API it reads
+classes with; 27 is what the `mcpserver` and `mcp-api` releases it is built on were compiled for.)
 
 ```bash
 APICOMPAT_WORKSPACE=~/git/ai java -jar api-compat-mcp-0.1.0.jar
@@ -140,11 +142,11 @@ What it cannot see:
 ./gradlew bootJar    # build/libs/api-compat-mcp-0.1.0.jar
 ```
 
-It is built on [`mcpserver`](https://github.com/blantz777/mcpserver) and
-[`mcp-api`](https://github.com/blantz777/mcp-api) (`net.blantz`), which are not on Maven Central
-yet, and on the `build-logic` conventions next to it: for now it builds inside the workspace it
-comes from (`cluster-build`), not from a lone clone.
+A clone builds on its own with JDK 27 or later: everything comes from Maven Central and the
+Gradle plugin portal, including [`mcpserver`](https://github.com/blantz777/mcpserver) and
+[`mcp-api`](https://github.com/blantz777/mcp-api) (`net.blantz`), which it is built on.
 
 ## Licence
 
-GPL-3.0-or-later; see `LICENSE`.
+Apache License, Version 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). The libraries inside the
+runnable jar keep their own licences; `mcpserver` and `mcp-api` are LGPL-3.0-or-later.

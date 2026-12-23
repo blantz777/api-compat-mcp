@@ -1,0 +1,9 @@
+api-compat-mcp
+Copyright 2026 Brian Lantz
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The runnable jar also contains the libraries it is built on, unchanged, each
+under its own licence: among them mcpserver and mcp-api (net.blantz, GNU Lesser
+General Public License, version 3 or later), the Spring Framework and Spring
+Boot (Apache License, Version 2.0), and the MCP Java SDK (MIT License).

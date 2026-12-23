@@ -1,13 +1,17 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
+//
+// A self-contained build: nothing outside this repository is needed, and every dependency comes
+// from Maven Central or the Gradle plugin portal.
+//   ./gradlew check     Spotless, Error Prone + NullAway, tests, PMD, coverage (95% lines, branches)
+//   ./gradlew bootJar   build/libs/api-compat-mcp-<version>.jar
 plugins {
+    id 'java'
+    id 'jacoco'
+    id 'pmd'
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'net.blantz.app-conventions'    // Java 27, Spotless, PMD, JaCoCo (../build-logic)
-}
-
-// Coverage gate (LINE/BRANCH >= 0.95) is on; only the Spring Boot main class is excluded.
-appConventions {
-    coverageExcludes = ['**/ApiCompatMcpApplication.class']
+    id 'com.diffplug.spotless' version '8.10.4'
+    id 'net.ltgt.errorprone' version '5.2.0'
 }
 
 group = 'net.blantz'
@@ -17,13 +21,108 @@ repositories {
     mavenCentral()
 }
 
+// Tomcat 11.0.29 instead of Spring Boot 4.2.0's managed 11.0.27, for the security fixes of
+// 2026-11-13. Drop this once Boot manages 11.0.29 or later.
+ext['tomcat.version'] = '11.0.29'
+
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'net.blantz:mcpserver:2.1.1-SNAPSHOT'
+    implementation 'net.blantz:mcpserver:2.1.1'
+    compileOnly 'org.jspecify:jspecify:1.0.1'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testCompileOnly 'org.jspecify:jspecify:1.0.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    errorprone 'com.google.errorprone:error_prone_core:2.53.0'
+    errorprone 'com.uber.nullaway:nullaway:0.14.4'
 }
 
-// The boot JAR is the runnable artifact; the plain JAR is not needed.
-bootJar { enabled = true }
-jar     { enabled = false }
+// The Java release the class files are for. This code needs 24, the first release whose own
+// class-file API (java.lang.classfile) is final, but mcpserver 2.1.1 and mcp-api 1.0.1 are built
+// for 27, and an application cannot run on an older Java than its libraries: so 27 until they are
+// published for an older release. Then change this one number (and the README's).
+def javaRelease = 27
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaRelease
+    options.encoding = 'UTF-8'
+    def test = name.toLowerCase().contains('test')
+    options.errorprone {
+        disableWarningsInGeneratedCode = true
+        disable('StringConcatToTextBlock')
+        error('DefaultCharset', 'StringCaseLocaleUsage', 'JavaTimeDefaultTimeZone',
+              'FutureReturnValueIgnored', 'EmptyCatch', 'UnusedVariable', 'DirectInvocationOnMock',
+              'IdentityHashMapUsage')
+        if (test) {
+            disable('NullAway')
+        } else {
+            error('NullAway')
+            option('NullAway:AnnotatedPackages', 'net.blantz')
+        }
+    }
+}
+
+spotless {
+    java {
+        removeUnusedImports()
+        googleJavaFormat()
+        licenseHeader '''/*
+ * Copyright 2026 Brian Lantz
+ * SPDX-License-Identifier: Apache-2.0
+ */
+'''
+    }
+}
+tasks.named('compileJava') { dependsOn 'spotlessApply' }
+
+pmd {
+    toolVersion   = '7.29.0'
+    consoleOutput = true
+    ruleSets      = []                             // must be cleared when using ruleSetFiles
+    ruleSetFiles  = files('pmd-ruleset.xml')
+}
+tasks.named('pmdTest') { enabled = false }
+tasks.named('pmdMain') { mustRunAfter 'test' }
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy 'jacocoTestReport'
+}
+
+// Coverage: 95% of lines and of branches; only the Spring Boot main class is left out.
+def covered = { task ->
+    task.classDirectories.setFrom(files({
+        sourceSets.main.output.classesDirs.collect {
+            fileTree(dir: it, excludes: ['**/ApiCompatMcpApplication.class'])
+        }
+    }))
+}
+tasks.named('jacocoTestReport') {
+    dependsOn 'test'
+    reports {
+        xml.required  = true
+        html.required = true
+    }
+    covered(it)
+}
+tasks.named('jacocoTestCoverageVerification') {
+    covered(it)
+    violationRules {
+        rule {
+            limit { counter = 'LINE';   value = 'COVEREDRATIO'; minimum = 0.95 }
+            limit { counter = 'BRANCH'; value = 'COVEREDRATIO'; minimum = 0.95 }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'jacocoTestCoverageVerification' }
+
+// The boot JAR is the runnable artifact, with the licence inside it; the plain JAR is not needed.
+bootJar {
+    enabled = true
+    from('.') {
+        include 'LICENSE', 'NOTICE'
+        into 'META-INF'
+    }
+}
+jar { enabled = false }
