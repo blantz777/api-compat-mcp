@@ -26,9 +26,8 @@ Status: 0.1.0, new. The rules are those of the `api-compat` skill
 
 ## Run it
 
-It needs **Java 27 or later**, `git`, and whatever the libraries' own builds need (Gradle or
-Maven). (Its own code needs only Java 24, the first release with the class-file API it reads
-classes with; 27 is what the `mcpserver` and `mcp-api` releases it is built on were compiled for.)
+It needs **Java 24 or later** (the first release with the class-file API it reads classes with),
+`git`, and whatever the libraries' own builds need (Gradle or Maven).
 
 ```bash
 APICOMPAT_WORKSPACE=~/git/ai java -jar api-compat-mcp-0.1.0.jar
@@ -144,7 +143,7 @@ What it cannot see:
 
 `ci/check.sh` is what CI runs for every push: the check, the jar, and the jar answering on its own.
 
-A clone builds on its own with JDK 27 or later: everything comes from Maven Central and the
+A clone builds on its own with JDK 24 or later: everything comes from Maven Central and the
 Gradle plugin portal, including [`mcpserver`](https://github.com/blantz777/mcpserver) and
 [`mcp-api`](https://github.com/blantz777/mcp-api) (`net.blantz`), which it is built on.
 

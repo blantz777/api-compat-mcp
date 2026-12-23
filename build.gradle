@@ -27,7 +27,7 @@ ext['tomcat.version'] = '11.0.29'
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'net.blantz:mcpserver:2.1.1'
+    implementation 'net.blantz:mcpserver:2.1.2'
     compileOnly 'org.jspecify:jspecify:1.0.1'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -38,11 +38,10 @@ dependencies {
     errorprone 'com.uber.nullaway:nullaway:0.14.4'
 }
 
-// The Java release the class files are for. This code needs 24, the first release whose own
-// class-file API (java.lang.classfile) is final, but mcpserver 2.1.1 and mcp-api 1.0.1 are built
-// for 27, and an application cannot run on an older Java than its libraries: so 27 until they are
-// published for an older release. Then change this one number (and the README's).
-def javaRelease = 27
+// The Java release the class files are for, and so the oldest Java that runs the server: 24, the
+// first release whose own class-file API (java.lang.classfile) is final. Any newer JDK builds it.
+// (mcpserver and mcp-api are built for 17 since 2.1.2 and 1.0.2, so they do not raise it.)
+def javaRelease = 24
 
 tasks.withType(JavaCompile).configureEach {
     options.release = javaRelease
