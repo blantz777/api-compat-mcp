@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+plugins {
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'net.blantz.app-conventions'    // Java 27, Spotless, PMD, JaCoCo (../build-logic)
+}
+
+// Coverage gate (LINE/BRANCH >= 0.95) is on; only the Spring Boot main class is excluded.
+appConventions {
+    coverageExcludes = ['**/ApiCompatMcpApplication.class']
+}
+
+group = 'net.blantz'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'net.blantz:mcpserver:2.1.1-SNAPSHOT'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+// The boot JAR is the runnable artifact; the plain JAR is not needed.
+bootJar { enabled = true }
+jar     { enabled = false }
