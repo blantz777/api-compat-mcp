@@ -58,3 +58,6 @@ you build with (the compiler refuses one). A library built for a newer Java than
   constructors in the search), the README's tables say so.
 - `CompatToolsTest` needs `git` and a POSIX shell: its stand-in `gradlew` compiles with this JDK's
   `javac`.
+
+The graphic at the top of README.md's "How it works" is drawn by `docs/images/overview.py` (light and
+dark from one drawing); change the script and run it, not the SVG files.

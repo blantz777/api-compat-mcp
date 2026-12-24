@@ -26,6 +26,14 @@ Status: 0.1.0, new. The rules are those of the `api-compat` skill
 
 ## How it works
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg">
+    <img src="docs/images/overview-light.svg" width="960"
+         alt="How api-compat-mcp works: api_compare takes an earlier version (a commit, a release or a jar) and your checkout as it is, reads the public API from the class files, compares every type and member, sorts each difference into binary break, source break, behaviour risk or safe, finds the lines in the dependents that use what breaks, and ends with a verdict.">
+  </picture>
+</p>
+
 1. Your MCP client (Claude Code, git-agent or another) starts the jar and talks to it over stdin
    and stdout, or reaches it over HTTP on a loopback port.
 2. `api_compare` gets the classes of both versions. The earlier one is a commit built in a scratch
