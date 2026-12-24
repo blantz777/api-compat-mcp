@@ -24,6 +24,22 @@ again untouched.
 Status: 0.1.0, new. The rules are those of the `api-compat` skill
 (`cluster-build/skills/api-compat`), which Claude Code alone could use.
 
+## How it works
+
+1. Your MCP client (Claude Code, git-agent or another) starts the jar and talks to it over stdin
+   and stdout, or reaches it over HTTP on a loopback port.
+2. `api_compare` gets the classes of both versions. The earlier one is a commit built in a scratch
+   clone by the library's own build, a published version fetched from a Maven repository, or a jar
+   or folder that is already there; the later one is the checkout as it is, unless you name
+   another.
+3. It reads the public and protected types and members out of the class files, with the JDK's own
+   class-file API, and compares the two: each difference is a binary break, a source break, a
+   behaviour risk or safe.
+4. For each break it searches the Java sources of the dependent repositories for the lines that
+   use the type or member.
+5. The answer is plain text with the verdict on its last line, for a person to read or a gate to
+   act on.
+
 ## Run it
 
 It needs **Java 24 or later** (the first release with the class-file API it reads classes with),
