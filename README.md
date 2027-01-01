@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # api-compat-mcp
 
+![api-compat-mcp: the four verdicts, SAME, COMPATIBLE, BREAKS_UNUSED and BREAKS_REACH_DEPENDENTS](docs/banner.svg)
+
 An [MCP](https://modelcontextprotocol.io) server that compares a Java library's public API with
 an earlier version and says what breaks, and whom: for a coding agent to run before it pushes a
 change to a shared library or opens a pull request (cluster-build#81).

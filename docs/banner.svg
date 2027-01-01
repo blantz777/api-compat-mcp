@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (C) 2027 Brian Lantz -->
+<!-- Drawn by cluster-build/ops/banner/banner.py from banners.json (api-compat-mcp): change it there. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+<title id="t">api-compat-mcp</title>
+<desc id="d">api-compat-mcp: the four verdicts, SAME, COMPATIBLE, BREAKS_UNUSED and BREAKS_REACH_DEPENDENTS</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/></pattern>
+</defs>
+<rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+<rect width="1280" height="360" rx="20" fill="url(#grid)"/>
+<rect x="64" y="70" width="6" height="150" rx="3" fill="#2dd4bf"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="92" y="96" font-size="18" font-weight="600" letter-spacing="3" fill="#2dd4bf">MCP SERVER</text>
+<text x="92" y="160" font-size="58" font-weight="700" fill="#f8fafc">api-compat-mcp</text>
+<text x="92" y="204" font-size="23" fill="#cbd5e1">Will this change to a Java library</text>
+<text x="92" y="236" font-size="23" fill="#cbd5e1">break the code that uses it?</text>
+</g>
+<rect x="660" y="98" width="556" height="164" rx="12" fill="#020617" stroke="#334155"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
+<text x="684" y="144" fill="#2dd4bf">SAME</text><text x="928" y="144" fill="#e2e8f0">nothing changed</text>
+<text x="684" y="174" fill="#2dd4bf">COMPATIBLE</text><text x="928" y="174" fill="#e2e8f0">only safe additions</text>
+<text x="684" y="204" fill="#2dd4bf">BREAKS_UNUSED</text><text x="928" y="204" fill="#e2e8f0">a break nobody calls</text>
+<text x="684" y="234" fill="#2dd4bf">BREAKS_REACH_DEPENDENTS</text><text x="928" y="234" fill="#e2e8f0">with the lines it hits</text>
+</g>
+</svg>
